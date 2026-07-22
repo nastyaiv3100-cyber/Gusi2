@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Математика 2 класс 🐥 Гусята</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Fredoka+One&family=Baloo+2:wght@700;800&display=swap');
+
+    :root {
+      --yel:   #FFD84D;
+      --yel2:  #C8A000;
+      --yelL:  #FFFBE6;
+      --grn:   #7BC67E;
+      --grn2:  #388E3C;
+      --sky:   #64C8F0;
+      --sky2:  #0277BD;
+      --org:   #FFB347;
+      --org2:  #E65100;
+      --mint:  #A5D6A7;
+      --mint2: #2E7D32;
+      --pink:  #FFB6C1;
+      --dark:  #2E3A1F;
+      --mid:   #5C6B3A;
+      --font:  'Fredoka One', cursive;
+      --font2: 'Nunito', sans-serif;
+      --font3: 'Baloo 2', cursive;
+    }
+
+    *{ box-sizing:border-box; margin:0; padding:0; }
+    html,body{ width:100%; min-height:100%; font-family:var(--font2); overflow-x:hidden; }
+
+    /* ═══ START ═══ */
+    .start-screen{
+      position:relative; width:100%; min-height:100vh;
+      display:flex; align-items:center; justify-content:center;
+      background:url("https://github.com/nastyaiv3100-cyber/Img1/blob/main/2.png?raw=true") center/cover no-repeat fixed;
+      padding:24px; overflow:hidden;
+    }
+    .start-screen::before{
+      content:''; position:absolute; inset:0;
+      background:linear-gradient(135deg,rgba(255,251,230,0.55),rgba(123,198,126,0.3));
+      z-index:0;
+    }
+    #floatContainer{ position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:2; }
+
+    .start-card{
+      position:relative; z-index:3;
+      background:rgba(255,253,235,0.97);
+      border:3px solid var(--yel);
+      border-radius:28px; padding:38px 34px 32px;
+      max-width:460px; width:100%; text-align:center;
+      box-shadow:0 0 0 6px rgba(255,216,77,0.22),0 0 40px rgba(123,198,126,0.25),0 20px 60px rgba(46,58,31,0.15);
+      animation:cardBounce 0.7s cubic-bezier(0.34,1.56,0.64,1) both;
+    }
+    @keyframes cardBounce{from{transform:scale(0.7) translateY(40px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
+
+    .start-badges{ display:flex; justify-content:center; gap:8px; margin-bottom:14px; }
+    .s-tag{ font-family:var(--font3); font-size:11px; font-weight:700; padding:4px 14px; border-radius:50px; }
+    .tag-cl{ background:var(--sky); color:#fff; }
+    .tag-math{ background:var(--grn); color:#fff; }
+
+    .start-icon{ font-size:68px; margin-bottom:4px; animation:iconFloat 2.6s ease-in-out infinite; display:block; }
+    @keyframes iconFloat{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-14px) rotate(5deg)}}
+
+    .start-title{ font-family:var(--font); font-size:34px; color:var(--grn2); line-height:1.1; margin-bottom:8px; text-shadow:0 2px 8px rgba(123,198,126,0.3); }
+    .start-title span{ color:var(--yel2); }
+    .start-sub{ font-size:14px; color:var(--mid); font-weight:700; margin-bottom:22px; line-height:1.6; }
+    .start-footer{ font-family:var(--font3); font-size:11px; color:var(--grn2); letter-spacing:1px; margin-top:10px; }
+
+    /* ═══ BUTTONS ═══ */
+    .m-btn{
+      font-family:var(--font3); display:inline-flex; align-items:center; justify-content:center;
+      padding:11px 24px; border:none; border-radius:50px; cursor:pointer;
+      font-weight:700; letter-spacing:0.5px;
+      transition:transform 0.07s,filter 0.1s,box-shadow 0.1s; position:relative; top:0;
+    }
+    .m-btn-yel{
+      background:linear-gradient(135deg,var(--yel),#FFE86A); color:var(--dark);
+      box-shadow:0 5px 0 var(--yel2),0 8px 22px rgba(255,216,77,0.5);
+    }
+    .m-btn-yel:hover{ filter:brightness(1.07); }
+    .m-btn-yel:active{ transform:translateY(4px); box-shadow:0 1px 0 var(--yel2); top:4px; }
+
+    .m-btn-grn{
+      background:linear-gradient(135deg,var(--grn),#9AD49D); color:#fff;
+      box-shadow:0 5px 0 var(--grn2),0 8px 22px rgba(123,198,126,0.45);
+    }
+    .m-btn-grn:hover{ filter:brightness(1.07); }
+    .m-btn-grn:active{ transform:translateY(4px); box-shadow:0 1px 0 var(--grn2); top:4px; }
+
+    .m-btn-sky{
+      background:linear-gradient(135deg,var(--sky),#88D8F5); color:#fff;
+      box-shadow:0 5px 0 var(--sky2),0 8px 22px rgba(100,200,240,0.4);
+    }
+    .m-btn-sky:hover{ filter:brightness(1.07); }
+    .m-btn-sky:active{ transform:translateY(4px); box-shadow:0 1px 0 var(--sky2); top:4px; }
+
+    /* ═══ GAME ═══ */
+    .game-screen{
+      position:relative; width:100%; min-height:100vh;
+      display:none; align-items:center; justify-content:center;
+      background:url("https://github.com/nastyaiv3100-cyber/Img1/blob/main/2.png?raw=true") center/cover fixed no-repeat;
+      padding:12px;
+    }
+    .game-screen::before{
+      content:''; position:absolute; inset:0;
+      background:linear-gradient(135deg,rgba(255,251,230,0.5),rgba(123,198,126,0.28));
+      z-index:0;
+    }
+    .game-wrapper{
+      position:relative; z-index:1; width:100%; max-width:1200px;
+      background:rgba(255,253,235,0.96);
+      border:3px solid var(--yel); border-radius:24px;
+      box-shadow:0 0 0 6px rgba(255,216,77,0.18),0 20px 60px rgba(0,0,0,0.14);
+      display:flex; flex-direction:column; min-height:min(94vh,760px); overflow:hidden;
+    }
+
+    /* TOP BAR */
+    .top-bar{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:10px 16px 9px;
+      background:linear-gradient(90deg,rgba(255,240,160,0.88),rgba(200,240,180,0.75));
+      border-bottom:2px solid var(--yel);
+    }
+    .tb-left{ display:flex; align-items:center; gap:10px; }
+    .tb-icon{
+      width:38px; height:38px; border-radius:50%;
+      background:linear-gradient(135deg,var(--yel),var(--grn));
+      display:flex; align-items:center; justify-content:center;
+      font-size:22px; box-shadow:0 3px 0 var(--yel2),0 0 14px rgba(255,216,77,0.4);
+    }
+    .tb-title{ font-family:var(--font); font-size:15px; color:var(--grn2); }
+    .tb-sub{ font-size:10px; color:var(--mid); font-weight:700; }
+    .tb-right{ display:flex; align-items:center; gap:8px; }
+    .progress-pill{
+      display:flex; align-items:center; gap:6px;
+      background:rgba(255,216,77,0.15); border:2px solid rgba(255,216,77,0.5);
+      border-radius:50px; padding:5px 14px;
+    }
+    .progress-icon{ font-size:16px; }
+    .progress-text{ font-family:var(--font3); font-size:14px; color:var(--grn2); font-weight:700; }
+    .sound-toggle{
+      width:38px; height:38px; border-radius:50%;
+      background:rgba(255,216,77,0.15); border:2px solid var(--yel);
+      cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:18px;
+    }
+
+    /* FIELD */
+    .game-field{ flex:1; min-height:0; padding:10px 12px 12px; display:flex; align-items:stretch; }
+    .image-area{
+      position:relative; flex:1; overflow:hidden; min-height:0;
+      border-radius:16px; box-shadow:0 0 0 3px var(--yel),0 8px 32px rgba(0,0,0,0.1);
+    }
+    .puzzle-image-wrapper{
+      position:absolute; inset:0;
+      background:url("https://github.com/nastyaiv3100-cyber/Img1/blob/main/3.png?raw=true") center/cover no-repeat;
+    }
+    .tiles-grid{
+      position:absolute; inset:0; display:grid;
+      grid-template-columns:repeat(4,1fr);
+      grid-template-rows:repeat(3,1fr);
+      gap:0;
+    }
+
+    /* TILES */
+    .puzzle-tile{
+      position:relative; display:flex; align-items:stretch;
+      cursor:pointer; overflow:hidden;
+      background:rgba(255,253,235,0.93);
+      border:1px solid rgba(255,216,77,0.45);
+      transition:transform 0.1s ease;
+    }
+    .puzzle-tile:nth-child(odd){ background:rgba(255,250,220,0.93); }
+    .puzzle-tile:nth-child(4n){ background:rgba(230,248,230,0.93); }
+    .puzzle-tile:nth-child(4n+2){ background:rgba(228,246,255,0.93); }
+    .puzzle-tile:hover:not(.disabled){
+      transform:scale(1.018); z-index:5;
+      border-color:var(--grn);
+      box-shadow:0 0 0 2px var(--grn),0 0 18px rgba(123,198,126,0.35),inset 0 0 10px rgba(255,216,77,0.1);
+    }
+    .puzzle-tile-inner{
+      position:relative; width:100%; height:100%;
+      padding:5px 7px 6px; display:flex; flex-direction:column;
+      color:var(--dark); overflow:hidden;
+    }
+    .tile-top-row{ display:flex; align-items:center; justify-content:space-between; margin-bottom:2px; flex-shrink:0; }
+    .tile-header{ font-family:var(--font3); font-size:7px; color:var(--grn2); letter-spacing:0.3px; font-weight:700; }
+    .tile-zoom-btn{
+      background:linear-gradient(135deg,var(--grn),#9AD49D); border:none; border-radius:6px;
+      color:#fff; font-size:11px; width:22px; height:22px;
+      cursor:pointer; display:flex; align-items:center; justify-content:center;
+      box-shadow:0 2px 0 var(--grn2); flex-shrink:0;
+    }
+    .tile-scroll-area{ flex:1; overflow-y:auto; overflow-x:hidden; min-height:0; margin-bottom:4px; }
+    .tile-scroll-area::-webkit-scrollbar{ width:3px; }
+    .tile-scroll-area::-webkit-scrollbar-thumb{ background:var(--yel); border-radius:2px; }
+    .tile-question{ font-family:var(--font2); font-weight:800; font-size:7px; color:var(--dark); line-height:1.45; margin-bottom:3px; white-space:pre-wrap; }
+    .tile-button{
+      flex-shrink:0; align-self:flex-end;
+      font-family:var(--font3); font-size:9px; font-weight:700; padding:4px 12px;
+      background:linear-gradient(135deg,var(--grn),#9AD49D); color:#fff;
+      border:none; border-radius:50px; cursor:pointer; box-shadow:0 2px 0 var(--grn2); margin-top:auto;
+    }
+
+    /* OVERLAYS */
+    .overlay{ position:fixed; inset:0; z-index:100; display:none; align-items:center; justify-content:center; background:rgba(30,50,20,0.5); backdrop-filter:blur(4px); }
+    .overlay.visible{ display:flex; }
+    .overlay-card{
+      background:rgba(255,253,235,0.99); border:3px solid var(--yel);
+      border-radius:24px; padding:32px 28px; text-align:center; max-width:340px; width:90%;
+      box-shadow:0 20px 60px rgba(30,50,20,0.3);
+      animation:cardBounce 0.5s cubic-bezier(0.34,1.56,0.64,1) both;
+    }
+    .overlay-icon{ font-size:48px; margin-bottom:10px; }
+    .overlay-title{ font-family:var(--font); font-size:26px; color:var(--grn2); margin-bottom:8px; }
+    .overlay-text{ font-size:14px; color:var(--mid); font-weight:700; margin-bottom:6px; line-height:1.5; }
+    .overlay-hint{ font-family:var(--font3); font-size:11px; color:rgba(123,198,126,0.7); margin-top:6px; }
+
+    .picture-overlay{ position:fixed; inset:0; z-index:110; display:none; align-items:center; justify-content:center; background:rgba(30,50,20,0.6); backdrop-filter:blur(6px); }
+    .picture-overlay.visible{ display:flex; }
+    .picture-content{
+      background:rgba(255,253,235,0.99); border:3px solid var(--yel);
+      border-radius:24px; padding:24px; text-align:center; max-width:620px; width:95%;
+      box-shadow:0 20px 60px rgba(0,0,0,0.3);
+      animation:cardBounce 0.5s cubic-bezier(0.34,1.56,0.64,1) both;
+    }
+    .picture-title{ font-family:var(--font); font-size:22px; color:var(--grn2); margin-bottom:16px; }
+    .picture-frame{ border-radius:16px; overflow:hidden; border:3px solid var(--yel); margin-bottom:16px; }
+    .picture-img{ width:100%; display:block; }
+
+    .final-overlay{ position:fixed; inset:0; z-index:120; display:none; align-items:center; justify-content:center; background:rgba(30,50,20,0.65); backdrop-filter:blur(6px); }
+    .final-overlay.visible{ display:flex; }
+    .final-content{
+      background:rgba(255,253,235,0.99); border:3px solid var(--yel);
+      border-radius:28px; padding:36px 32px; text-align:center; max-width:400px; width:92%;
+      box-shadow:0 20px 60px rgba(30,50,20,0.3);
+      animation:cardBounce 0.5s cubic-bezier(0.34,1.56,0.64,1) both;
+    }
+    .final-title{ font-family:var(--font); font-size:36px; color:var(--grn2); margin-bottom:6px; }
+    .final-subtitle{ font-size:14px; color:var(--mid); font-weight:700; margin-bottom:22px; line-height:1.6; }
+
+    /* ZOOM */
+    .zoom-overlay{ position:fixed; inset:0; z-index:90; display:none; align-items:center; justify-content:center; background:rgba(30,50,20,0.55); backdrop-filter:blur(5px); padding:12px; }
+    .zoom-overlay.active{ display:flex; }
+    .zoom-card{
+      background:rgba(255,253,235,0.99); border:3px solid var(--yel);
+      border-radius:24px; padding:24px 22px 20px; max-width:560px; width:100%;
+      max-height:90vh; overflow-y:auto;
+      box-shadow:0 20px 60px rgba(30,50,20,0.3),0 0 0 5px rgba(255,216,77,0.15);
+      animation:cardBounce 0.45s cubic-bezier(0.34,1.56,0.64,1) both;
+    }
+    .zoom-card::-webkit-scrollbar{ width:4px; }
+    .zoom-card::-webkit-scrollbar-thumb{ background:var(--yel); border-radius:3px; }
+    .zoom-header{ display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+    .zoom-title{ font-family:var(--font); font-size:18px; color:var(--grn2); }
+    .zoom-close{ width:30px; height:30px; border-radius:50%; border:none; background:rgba(123,198,126,0.15); color:var(--grn2); font-size:16px; font-weight:900; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+    .zoom-close:hover{ background:rgba(123,198,126,0.3); }
+    .zoom-question{
+      font-family:var(--font2); font-weight:800; font-size:14px; color:var(--dark);
+      line-height:1.6; margin-bottom:16px; padding:12px 14px;
+      background:rgba(255,240,150,0.35); border-radius:12px;
+      border-left:4px solid var(--yel); white-space:pre-wrap;
+    }
+    .zoom-button{ font-size:14px; padding:12px 30px; width:100%; margin-top:8px; }
+
+    /* ── INPUT STYLES ── */
+    .zoom-text-wrap{ display:flex; align-items:center; gap:10px; margin-bottom:16px; flex-wrap:wrap; }
+    .zoom-text-input{
+      flex:1; min-width:80px; font-family:var(--font2); font-weight:700; font-size:15px;
+      padding:8px 12px; border:2px solid var(--yel); border-radius:12px;
+      background:rgba(255,240,150,0.25); color:var(--dark); outline:none; text-align:center;
+    }
+    .zoom-text-input:focus{ border-color:var(--grn); }
+    .zoom-text-input.correct{ background:rgba(165,214,167,0.5); border-color:var(--mint2); color:var(--mint2); }
+
+    .zoom-examples-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px 14px; margin-bottom:16px; }
+    .zoom-example-row{ display:flex; align-items:center; gap:6px; font-family:var(--font2); font-size:12px; font-weight:800; color:var(--dark); }
+    .zoom-example-input{
+      width:70px; font-family:var(--font2); font-weight:700; font-size:13px;
+      padding:5px 7px; border:2px solid var(--yel); border-radius:10px;
+      background:rgba(255,240,150,0.25); color:var(--dark); outline:none; text-align:center;
+    }
+    .zoom-example-input:focus{ border-color:var(--grn); }
+    .zoom-example-input.correct{ background:rgba(165,214,167,0.5); border-color:var(--mint2); color:var(--mint2); }
+
+    .zoom-named-list{ display:flex; flex-direction:column; gap:10px; margin-bottom:16px; }
+    .zoom-named-row{ display:flex; align-items:center; gap:10px; font-family:var(--font2); font-size:13px; font-weight:800; color:var(--dark); flex-wrap:wrap; }
+    .zoom-eq-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px 18px; margin-bottom:16px; }
+    .zoom-eq-card{ background:rgba(255,250,215,0.6); border:2px solid var(--yel); border-radius:12px; padding:10px 12px; }
+    .zoom-eq-label{ font-family:var(--font2); font-weight:800; font-size:14px; color:var(--dark); margin-bottom:8px; }
+    .zoom-eq-step{ display:flex; align-items:center; gap:6px; font-family:var(--font2); font-weight:800; font-size:13px; color:var(--dark); margin-bottom:6px; }
+    .zoom-eq-free{
+      font-family:var(--font2); font-weight:700; font-size:13px; color:var(--dark);
+      border:2px solid rgba(123,198,126,0.4); border-radius:8px; background:#fff;
+      padding:4px 8px; width:90px; outline:none;
+    }
+    .zoom-eq-free:focus{ border-color:var(--grn); }
+    .zoom-named-input{
+      width:90px; font-family:var(--font2); font-weight:700; font-size:13px;
+      padding:6px 8px; border:2px solid var(--yel); border-radius:10px;
+      background:rgba(255,240,150,0.25); color:var(--dark); outline:none; text-align:center;
+    }
+    .zoom-named-input:focus{ border-color:var(--grn); }
+    .zoom-named-input.correct{ background:rgba(165,214,167,0.5); border-color:var(--mint2); color:var(--mint2); }
+
+    .zoom-compare-list{ display:flex; flex-direction:column; gap:10px; margin-bottom:16px; }
+    .zoom-compare-row{ display:flex; align-items:center; gap:10px; font-family:var(--font2); font-size:13px; font-weight:800; color:var(--dark); }
+    .zoom-compare-select{
+      font-family:var(--font2); font-weight:700; font-size:15px;
+      padding:5px 10px; border:2px solid var(--yel); border-radius:10px;
+      background:rgba(255,240,150,0.25); color:var(--dark); outline:none; cursor:pointer;
+    }
+    .zoom-compare-select.correct{ background:rgba(165,214,167,0.5); border-color:var(--mint2); color:var(--mint2); }
+
+    .zoom-seq-list{ display:flex; flex-direction:column; gap:10px; margin-bottom:16px; }
+    .zoom-seq-row{ display:flex; align-items:center; gap:8px; font-family:var(--font2); font-size:13px; font-weight:800; color:var(--dark); flex-wrap:wrap; }
+    .zoom-seq-input{
+      width:70px; font-family:var(--font2); font-weight:700; font-size:14px;
+      padding:6px 8px; border:2px solid var(--yel); border-radius:10px;
+      background:rgba(255,240,150,0.25); color:var(--dark); outline:none; text-align:center;
+    }
+    .zoom-seq-input:focus{ border-color:var(--grn); }
+    .zoom-seq-input.correct{ background:rgba(165,214,167,0.5); border-color:var(--mint2); color:var(--mint2); }
+
+    /* DRAFT */
+    .draft-section{ margin-top:14px; border-top:2px dashed rgba(123,198,126,0.3); padding-top:10px; }
+    .draft-label{ font-family:var(--font3); font-size:12px; color:var(--grn2); letter-spacing:0.5px; margin-bottom:6px; display:flex; align-items:center; gap:6px; font-weight:700; }
+    .draft-label::after{ content:''; flex:1; height:1px; background:rgba(123,198,126,0.2); }
+    .draft-canvas{
+      width:100%; border-radius:10px; display:block; cursor:crosshair;
+      background-color:rgba(255,250,215,0.85);
+      background-image:
+        linear-gradient(rgba(123,198,126,0.35) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(123,198,126,0.35) 1px, transparent 1px);
+      background-size:22px 22px;
+      border:2px solid var(--yel); touch-action:none;
+    }
+    .draft-tools{ display:flex; gap:6px; margin-top:6px; flex-wrap:wrap; align-items:center; }
+    .draft-btn{ font-family:var(--font3); font-size:10px; font-weight:700; padding:4px 10px; border:2px solid var(--yel); border-radius:50px; background:rgba(255,240,150,0.4); color:var(--dark); cursor:pointer; }
+    .draft-btn.active{ background:var(--yel); color:var(--dark); border-color:var(--yel2); }
+    .draft-color{ width:20px; height:20px; border-radius:50%; border:2px solid transparent; cursor:pointer; }
+    .draft-color.active{ border-color:var(--dark); }
+
+    /* EFFECTS */
+    .tile-flash{ position:absolute; inset:0; background:rgba(255,255,200,0.85); pointer-events:none; animation:tileFlash 0.4s ease forwards; }
+    @keyframes tileFlash{ 0%{opacity:0.9} 100%{opacity:0} }
+    .tile-ring{ position:absolute; inset:-4px; border:3px solid var(--yel); border-radius:4px; pointer-events:none; animation:tileRing 0.5s ease forwards; }
+    @keyframes tileRing{ 0%{opacity:1;transform:scale(1)} 100%{opacity:0;transform:scale(1.08)} }
+    .rb-boom{ animation:boomPop 0.9s ease-out forwards; position:fixed; pointer-events:none; z-index:200; }
+    @keyframes boomPop{ 0%{font-size:0;opacity:1} 40%{font-size:26px;opacity:1} 100%{font-size:16px;opacity:0;transform:translate(var(--bx,20px),var(--by,-40px))} }
+    .rb-particle{ position:fixed; width:7px; height:7px; border-radius:50%; pointer-events:none; z-index:200; animation:partFly var(--dur,0.6s) ease-out forwards; }
+    @keyframes partFly{ 0%{transform:translate(0,0);opacity:1} 100%{transform:translate(var(--px),var(--py));opacity:0} }
+    .confetti{ position:fixed; pointer-events:none; z-index:150; width:var(--cw); height:var(--ch); background:var(--cc); border-radius:var(--cr,2px); top:-20px; animation:confettiFall var(--cd) ease-in forwards; }
+    @keyframes confettiFall{ 0%{transform:translateY(0) rotate(0deg);opacity:1} 100%{transform:translateY(105vh) rotate(var(--crot)) translateX(var(--cx));opacity:0.1} }
+    .float-item{ position:absolute; pointer-events:none; z-index:4; will-change:transform; }
+
+    @media(max-width:768px){
+      .tiles-grid{ grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(4,1fr); }
+    }
+    @media(max-width:480px){ .start-title{ font-size:27px; } }
+  </style>
+</head>
+<body>
+
+<!-- START -->
+<section class="start-screen" id="startScreen">
+  <div id="floatContainer"></div>
+  <div class="start-card">
+    <div class="start-badges">
+      <span class="s-tag tag-cl">2 класс</span>
+      <span class="s-tag tag-math">Математика</span>
+    </div>
+    <span class="start-icon">🐥</span>
+    <h1 class="start-title">Математика<br><span>с гусятами!</span></h1>
+    <p class="start-sub">Реши все задания и открой тайную картинку! 🌻</p>
+    <button class="m-btn m-btn-grn" style="font-size:16px;padding:15px 40px;margin-bottom:14px;" id="startButton">🐥 Начать!</button>
+    <div class="start-footer">🐥 2 класс • Математика • Гусята 🌻</div>
+  </div>
+</section>
+
+<!-- GAME -->
+<section class="game-screen" id="gameScreen">
+  <div class="game-wrapper">
+    <div class="top-bar">
+      <div class="tb-left">
+        <div class="tb-icon">🐥</div>
+        <div>
+          <div class="tb-title">2 класс • Пазл</div>
+          <div class="tb-sub">Математика • Гусята 🌻</div>
+        </div>
+      </div>
+      <div class="tb-right">
+        <div class="progress-pill">
+          <span class="progress-icon">🌻</span>
+          <span class="progress-text" id="progressText">0 / 12</span>
+        </div>
+        <button class="sound-toggle" id="soundToggle"><span id="soundIcon">🔊</span></button>
+      </div>
+    </div>
+    <div class="game-field">
+      <div class="image-area">
+        <div class="puzzle-image-wrapper">
+          <div class="tiles-grid" id="tilesGrid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ERROR — click to close -->
+<div class="overlay" id="errorOverlay" style="cursor:pointer;" onclick="this.classList.remove('visible')">
+  <div class="overlay-card">
+    <div class="overlay-icon">🐥</div>
+    <div class="overlay-title">Упс!</div>
+    <div class="overlay-text" id="errorText">Гусёнок не согласен! Проверь и попробуй снова.</div>
+    <div class="overlay-hint">нажми в любом месте, чтобы закрыть</div>
+  </div>
+</div>
+
+<!-- PICTURE -->
+<div class="picture-overlay" id="pictureOverlay">
+  <div class="picture-content">
+    <div class="picture-title">🐥 Пазл собран! Смотри на гусят! 🌻</div>
+    <div class="picture-frame">
+      <img src="https://github.com/nastyaiv3100-cyber/Img1/blob/main/5.png?raw=true" alt="Пазл" class="picture-img"/>
+    </div>
+    <button class="m-btn m-btn-yel" style="font-size:15px;padding:13px 32px;" id="pictureDoneBtn">🏆 Ура!</button>
+  </div>
+</div>
+
+<!-- FINAL -->
+<div class="final-overlay" id="finalOverlay">
+  <div class="final-content">
+    <div style="font-size:56px;margin-bottom:10px;">🐥🏆🌻</div>
+    <div class="final-title">Молодец!</div>
+    <div class="final-subtitle">Все задания выполнены!<br>Гусята тобой гордятся! 🐥🐥🐥</div>
+    <button class="m-btn m-btn-yel" style="font-size:15px;padding:14px 34px;" id="playAgainButton">Играть снова</button>
+  </div>
+</div>
+
+<!-- ZOOM -->
+<div class="zoom-overlay" id="zoomOverlay">
+  <div class="zoom-card">
+    <div class="zoom-header">
+      <div class="zoom-title" id="zoomTitle">Задание</div>
+      <button class="zoom-close" id="zoomClose">✕</button>
+    </div>
+    <div class="zoom-question" id="zoomQuestion"></div>
+    <div id="zoomBody"></div>
+    <button class="m-btn m-btn-grn zoom-button" id="zoomSubmit">Проверить ✓</button>
+  </div>
+</div>
+
+<script>
+// Порядок перемешан: [7,5,2,8,9,6,11,3,4,0,1,10]
+// = задания: 8,6,3,9,10,7,12,4,5,1,2,11
+const puzzles = [
+  // tile 0 → задание 8: Периметр прямоугольника
+  {
+    type:"text",
+    question:"Ширина прямоугольника 4 см, а длина в 2 раза больше ширины. Найди периметр прямоугольника.",
+    answer:"24", unit:"см"
+  },
+  // tile 1 → задание 6: Задача про яблоки
+  {
+    type:"text",
+    question:"В корзине было 24 яблока. Мама положила ещё 18 яблок. Сколько яблок стало в корзине?",
+    answer:"42", unit:"яблок"
+  },
+  // tile 2 → задание 3: Сравни
+  {
+    type:"compare",
+    question:"Сравни — поставь знак >, < или =:",
+    pairs:[
+      {left:"3 × 4",    right:"2 × 6",   answer:"="},
+      {left:"48 + 12",  right:"90 − 20", answer:"<"},
+      {left:"15 : 3",   right:"2 × 3",   answer:"<"},
+      {left:"7 дм",     right:"68 см",   answer:">"},
+    ]
+  },
+  // tile 3 → задание 9: Единицы измерения
+  {
+    type:"named",
+    question:"Переведи единицы измерения:",
+    items:[
+      {label:"5 дм = __ см",        answer:"50"},
+      {label:"2 м 3 дм = __ дм",    answer:"23"},
+      {label:"400 см = __ м",        answer:"4"},
+      {label:"1 м = __ см",          answer:"100"},
+    ]
+  },
+  // tile 4 → задание 10: Продолжи ряд
+  {
+    type:"sequence",
+    question:"Продолжи числовой ряд (впиши три следующих числа через запятую):",
+    rows:[
+      {prefix:"2, 4, 6, 8,", answer:"10,12,14", display:"10, 12, 14"},
+      {prefix:"90, 80, 70,", answer:"60,50,40", display:"60, 50, 40"},
+    ]
+  },
+  // tile 5 → задание 7: Задача про капусту
+  {
+    type:"text",
+    question:"С первой грядки сняли 16 кочанов капусты, а со второй 24 кочана. Кроликам отдали 8 кочанов капусты. Сколько кочанов капусты осталось?",
+    answer:"32", unit:"кочанов"
+  },
+  // tile 6 → задание 7: Уравнения
+  {
+    type:"equations",
+    question:"Реши уравнения:",
+    equations:[
+      {label:"x : 4 = 8", answer:"32"},
+      {label:"x × 7 = 63", answer:"9"},
+    ]
+  },
+  // tile 7 → задание 4: Уравнения
+  {
+    type:"equations",
+    question:"Реши уравнения:",
+    equations:[
+      {label:"x + 15 = 32", answer:"17"},
+      {label:"48 − x = 19", answer:"29"},
+    ]
+  },
+  // tile 8 → задание 5: Порядок действий
+  {
+    type:"examples",
+    question:"Вычисли, соблюдая порядок действий:",
+    examples:[
+      {label:"(12 + 8) : 2 =",    answer:"10"},
+      {label:"36 − (14 + 9) =",   answer:"13"},
+      {label:"2 × (7 − 4) =",     answer:"6"},
+    ]
+  },
+  // tile 9 → задание 1: Вычисли (сложение/вычитание)
+  {
+    type:"examples",
+    question:"Вычисли:",
+    examples:[
+      {label:"34 + 28 =",   answer:"62"},
+      {label:"90 − 47 =",   answer:"43"},
+      {label:"56 + 19 =",   answer:"75"},
+      {label:"72 − 35 =",   answer:"37"},
+      {label:"100 − 64 =",  answer:"36"},
+      {label:"48 + 45 =",   answer:"93"},
+    ]
+  },
+  // tile 10 → задание 2: Умножение и деление
+  {
+    type:"examples",
+    question:"Вычисли:",
+    examples:[
+      {label:"2 × 6 =",   answer:"12"},
+      {label:"18 : 3 =",  answer:"6"},
+      {label:"3 × 7 =",   answer:"21"},
+      {label:"21 : 3 =",  answer:"7"},
+      {label:"2 × 9 =",   answer:"18"},
+      {label:"16 : 2 =",  answer:"8"},
+    ]
+  },
+  // tile 11 → задание 11: Логическая задача
+  {
+    type:"logic2",
+    question:"У Кати и Маши вместе 16 значков. У Кати на 4 значка больше, чем у Маши. Сколько значков у каждой девочки?",
+    labels:["Маша","Катя"],
+    answers:["6","10"],
+    units:["значков","значков"]
+  },
+];
+
+const TOTAL=puzzles.length, COLS=4, ROWS=3;
+let soundEnabled=true, openedTiles=0;
+let zoomActive=false, zoomIdx=null;
+let zInpRef=null, zExInps=[], zNamedInps=[], zCmpSels=[], zSeqInps=[], zEqInps=[], zLogInps=[];
+
+const startScreen    = document.getElementById("startScreen");
+const gameScreen     = document.getElementById("gameScreen");
+const startButton    = document.getElementById("startButton");
+const tilesGrid      = document.getElementById("tilesGrid");
+const progressTextEl = document.getElementById("progressText");
+const errorOverlay   = document.getElementById("errorOverlay");
+const finalOverlay   = document.getElementById("finalOverlay");
+const playAgainButton= document.getElementById("playAgainButton");
+const soundToggleBtn = document.getElementById("soundToggle");
+const soundIconEl    = document.getElementById("soundIcon");
+const floatContainer = document.getElementById("floatContainer");
+const pictureOverlay = document.getElementById("pictureOverlay");
+const pictureDoneBtn = document.getElementById("pictureDoneBtn");
+const zoomOverlay    = document.getElementById("zoomOverlay");
+const zoomTitleEl    = document.getElementById("zoomTitle");
+const zoomQEl        = document.getElementById("zoomQuestion");
+const zoomBodyEl     = document.getElementById("zoomBody");
+const zoomCloseBtn   = document.getElementById("zoomClose");
+const zoomSubmitBtn  = document.getElementById("zoomSubmit");
+
+const flipSound  = new Audio("https://actions.google.com/sounds/v1/cartoon/wood_plank_flicks.ogg");
+const errorSound = new Audio("https://actions.google.com/sounds/v1/cartoon/goofy_spring_bounces.ogg");
+const winSound   = new Audio("https://actions.google.com/sounds/v1/cartoon/clang_and_wobble.ogg");
+flipSound.volume=0.2; errorSound.volume=0.4; winSound.volume=0.25;
+function playSound(a){ if(!soundEnabled||!a) return; try{a.currentTime=0;a.play();}catch(e){} }
+function updateProgress(){ progressTextEl.textContent=`${openedTiles} / ${TOTAL}`; }
+
+/* ─── ZOOM ─── */
+zoomCloseBtn.addEventListener("click",()=>{ zoomOverlay.classList.remove("active"); zoomActive=false; });
+zoomOverlay.addEventListener("click",e=>{ if(e.target===zoomOverlay){ zoomOverlay.classList.remove("active"); zoomActive=false; } });
+
+function mkInp(cls, maxLen){
+  const inp=document.createElement("input"); inp.type="text"; inp.className=cls;
+  inp.maxLength=maxLen||10; inp.autocomplete="off"; inp.setAttribute("inputmode","numeric");
+  inp.addEventListener("keydown",e=>{ if(e.key==="Enter"){e.preventDefault();zoomSubmitBtn.click();} });
+  return inp;
+}
+
+function openZoom(i){
+  if(zoomActive) return;
+  zoomActive=true; zoomIdx=i;
+  const p=puzzles[i];
+  zInpRef=null; zExInps=[]; zNamedInps=[]; zCmpSels=[]; zSeqInps=[]; zEqInps=[]; zLogInps=[];
+  zoomBodyEl.innerHTML="";
+  zoomTitleEl.textContent="Задание "+(i+1);
+  zoomQEl.textContent=p.question;
+
+  if(p.type==="text"){
+    const wrap=document.createElement("div"); wrap.className="zoom-text-wrap";
+    const inp=mkInp("zoom-text-input",10); inp.placeholder="ответ";
+    wrap.appendChild(inp);
+    if(p.unit){ const u=document.createElement("span"); u.textContent=p.unit; u.style.cssText="font-family:'Baloo 2',cursive;font-size:15px;color:var(--grn2);font-weight:700;white-space:nowrap;"; wrap.appendChild(u); }
+    zoomBodyEl.appendChild(wrap); zInpRef=inp;
+    setTimeout(()=>inp.focus(),60);
+
+  } else if(p.type==="examples"){
+    const cols = p.examples.length > 4 ? 2 : 1;
+    const grid=document.createElement("div"); grid.className="zoom-examples-grid";
+    grid.style.gridTemplateColumns = cols===2 ? "1fr 1fr" : "1fr";
+    p.examples.forEach(ex=>{
+      const row=document.createElement("div"); row.className="zoom-example-row";
+      const lbl=document.createElement("span"); lbl.textContent=ex.label;
+      const inp=mkInp("zoom-example-input",6);
+      zExInps.push({inp,answer:ex.answer});
+      row.append(lbl,inp); grid.appendChild(row);
+    });
+    zoomBodyEl.appendChild(grid);
+    setTimeout(()=>zExInps[0]?.inp.focus(),60);
+
+  } else if(p.type==="named"){
+    const list=document.createElement("div"); list.className="zoom-named-list";
+    p.items.forEach(it=>{
+      const row=document.createElement("div"); row.className="zoom-named-row";
+      const parts=it.label.split("=");
+      const lbl=document.createElement("span"); lbl.textContent=(parts[0]||it.label).trim()+" =";
+      const inp=mkInp("zoom-named-input",8);
+      const unitTxt=(parts[1]||"").replace(/__/g,"").trim();
+      const unit=document.createElement("span"); unit.style.cssText="font-family:'Baloo 2',cursive;font-size:13px;color:var(--grn2);font-weight:700;"; unit.textContent=unitTxt;
+      zNamedInps.push({inp,answer:it.answer});
+      row.append(lbl,inp,unit); list.appendChild(row);
+    });
+    zoomBodyEl.appendChild(list);
+    setTimeout(()=>zNamedInps[0]?.inp.focus(),60);
+
+  } else if(p.type==="compare"){
+    const list=document.createElement("div"); list.className="zoom-compare-list";
+    p.pairs.forEach(pair=>{
+      const row=document.createElement("div"); row.className="zoom-compare-row";
+      const l=document.createElement("span"); l.textContent=pair.left; l.style.minWidth="80px";
+      const sel=document.createElement("select"); sel.className="zoom-compare-select";
+      [">","<","="].forEach(s=>{ const o=document.createElement("option"); o.value=s; o.textContent=s; sel.appendChild(o); });
+      const r=document.createElement("span"); r.textContent=pair.right;
+      zCmpSels.push({sel,answer:pair.answer});
+      row.append(l,sel,r); list.appendChild(row);
+    });
+    zoomBodyEl.appendChild(list);
+
+  } else if(p.type==="sequence"){
+    const list=document.createElement("div"); list.className="zoom-seq-list";
+    p.rows.forEach(row=>{
+      const rowEl=document.createElement("div"); rowEl.className="zoom-seq-row";
+      const pre=document.createElement("span"); pre.textContent=row.prefix+" ";
+      const inp=document.createElement("input"); inp.type="text"; inp.className="zoom-seq-input";
+      inp.style.width="160px"; inp.placeholder="продолжите";
+      inp.autocomplete="off";
+      inp.addEventListener("keydown",e=>{ if(e.key==="Enter") zoomSubmitBtn.click(); });
+      zSeqInps.push({inp, answer:row.answer});
+      rowEl.append(pre,inp); list.appendChild(rowEl);
+    });
+    zoomBodyEl.appendChild(list);
+    setTimeout(()=>zSeqInps[0]?.inp.focus(),60);
+
+  } else if(p.type==="equations"){
+    const grid=document.createElement("div"); grid.className="zoom-eq-grid";
+    p.equations.forEach(eq=>{
+      const card=document.createElement("div"); card.className="zoom-eq-card";
+      const lbl=document.createElement("div"); lbl.className="zoom-eq-label"; lbl.textContent=eq.label;
+
+      const step1=document.createElement("div"); step1.className="zoom-eq-step";
+      const s1t=document.createElement("span"); s1t.textContent="x =";
+      const s1i=document.createElement("input"); s1i.type="text"; s1i.className="zoom-eq-free"; s1i.autocomplete="off";
+      step1.append(s1t,s1i);
+
+      const step2=document.createElement("div"); step2.className="zoom-eq-step";
+      const s2t=document.createElement("span"); s2t.textContent="x =";
+      const s2i=mkInp("zoom-named-input",8);
+      zEqInps.push({inp:s2i,answer:eq.answer});
+      step2.append(s2t,s2i);
+
+      const step3=document.createElement("div"); step3.className="zoom-eq-step";
+      const s3t=document.createElement("span"); s3t.textContent="Проверка:";
+      const s3i=document.createElement("input"); s3i.type="text"; s3i.className="zoom-eq-free"; s3i.autocomplete="off"; s3i.style.width="130px";
+      step3.append(s3t,s3i);
+
+      card.append(lbl,step1,step2,step3);
+      grid.appendChild(card);
+    });
+    zoomBodyEl.appendChild(grid);
+    setTimeout(()=>zEqInps[0]?.inp.focus(),60);
+
+  } else if(p.type==="logic2"){
+    const list=document.createElement("div"); list.className="zoom-named-list";
+    p.labels.forEach((lbl,li)=>{
+      const row=document.createElement("div"); row.className="zoom-named-row";
+      const label=document.createElement("span"); label.textContent=lbl+" = ";
+      const inp=mkInp("zoom-named-input",6);
+      const unit=document.createElement("span"); unit.textContent=p.units[li]; unit.style.cssText="font-family:'Baloo 2',cursive;font-size:13px;color:var(--grn2);font-weight:700;";
+      zLogInps.push({inp,answer:p.answers[li]});
+      row.append(label,inp,unit); list.appendChild(row);
+    });
+    zoomBodyEl.appendChild(list);
+    setTimeout(()=>zLogInps[0]?.inp.focus(),60);
+  }
+
+  buildDraftCanvas(zoomBodyEl);
+  zoomOverlay.classList.add("active");
+}
+
+/* ─── CHECK ─── */
+zoomSubmitBtn.addEventListener("click",()=>{
+  const p=puzzles[zoomIdx]; let ok=false;
+
+  if(p.type==="text"){
+    ok=zInpRef&&zInpRef.value.trim()===p.answer;
+    if(ok) zInpRef.classList.add("correct");
+  } else if(p.type==="examples"){
+    ok=zExInps.every(({inp,answer})=>inp.value.trim()===answer);
+    if(ok) zExInps.forEach(({inp})=>inp.classList.add("correct"));
+  } else if(p.type==="named"){
+    ok=zNamedInps.every(({inp,answer})=>inp.value.trim()===answer);
+    if(ok) zNamedInps.forEach(({inp})=>inp.classList.add("correct"));
+  } else if(p.type==="compare"){
+    ok=zCmpSels.every(({sel,answer})=>sel.value===answer);
+    if(ok) zCmpSels.forEach(({sel})=>sel.classList.add("correct"));
+  } else if(p.type==="sequence"){
+    ok=zSeqInps.every(({inp,answer})=>{
+      const v=inp.value.replace(/\s/g,"");
+      return v===answer;
+    });
+    if(ok) zSeqInps.forEach(({inp})=>inp.classList.add("correct"));
+  } else if(p.type==="equations"){
+    ok=zEqInps.every(({inp,answer})=>inp.value.trim()===answer);
+    if(ok) zEqInps.forEach(({inp})=>inp.classList.add("correct"));
+  } else if(p.type==="logic2"){
+    ok=zLogInps.every(({inp,answer})=>inp.value.trim()===answer);
+    if(ok) zLogInps.forEach(({inp})=>inp.classList.add("correct"));
+  }
+
+  if(ok){
+    setTimeout(()=>{ zoomOverlay.classList.remove("active"); zoomActive=false; openTile(zoomIdx); },400);
+  } else {
+    document.getElementById("errorText").textContent="Гусёнок не согласен! Проверь и попробуй снова.";
+    zoomOverlay.classList.remove("active"); zoomActive=false;
+    errorOverlay.classList.add("visible");
+    playSound(errorSound);
+  }
+});
+
+/* ─── TILES ─── */
+const TILE_ICONS=["🐥","🌻","🌿","🦆","🌸","🐥","🌼","🦆","🌻","🐥","🌿","🌸"];
+function createTiles(){
+  tilesGrid.innerHTML="";
+  puzzles.forEach((_,i)=>tilesGrid.appendChild(createTile(i)));
+}
+function createTile(i){
+  const p=puzzles[i];
+  const tile=document.createElement("div"); tile.className="puzzle-tile"; tile.id="tile-"+i;
+  const inner=document.createElement("div"); inner.className="puzzle-tile-inner";
+  const topRow=document.createElement("div"); topRow.className="tile-top-row";
+  const hdr=document.createElement("div"); hdr.className="tile-header"; hdr.textContent=TILE_ICONS[i]+" Задание "+(i+1);
+  const zBtn=document.createElement("button"); zBtn.className="tile-zoom-btn"; zBtn.textContent="🔍";
+  zBtn.addEventListener("click",e=>{e.stopPropagation();openZoom(i);});
+  topRow.append(hdr,zBtn);
+  const scroll=document.createElement("div"); scroll.className="tile-scroll-area";
+  const q=document.createElement("div"); q.className="tile-question"; q.textContent=p.question;
+  scroll.appendChild(q);
+  const btn=document.createElement("button"); btn.className="tile-button"; btn.textContent="Решить →";
+  btn.addEventListener("click",e=>{e.stopPropagation();openZoom(i);});
+  inner.append(topRow,scroll,btn);
+  tile.appendChild(inner);
+  tile.addEventListener("click",()=>openZoom(i));
+  return tile;
+}
+
+function openTile(index){
+  const tile=document.getElementById("tile-"+index);
+  if(!tile||tile.classList.contains("disabled")) return;
+  const col=index%COLS, row=Math.floor(index/COLS);
+  tile.innerHTML=""; tile.classList.add("disabled"); tile.style.cursor="default";
+  const img=document.createElement("div");
+  img.style.cssText=`position:absolute;inset:0;background:url("https://github.com/nastyaiv3100-cyber/Img1/blob/main/5.png?raw=true") no-repeat;background-size:${COLS*100}% ${ROWS*100}%;background-position:${col/(COLS-1)*100}% ${row/(ROWS-1)*100}%;`;
+  tile.appendChild(img);
+  spawnTileWow(tile); spawnBoom(tile); spawnParticles(tile);
+  playSound(flipSound); openedTiles++; updateProgress();
+  if(openedTiles>=TOTAL) setTimeout(showPicture,700);
+}
+
+function showPicture(){ pictureOverlay.classList.add("visible"); playSound(winSound); }
+pictureDoneBtn.addEventListener("click",()=>{ pictureOverlay.classList.remove("visible"); showFinal(); });
+function showFinal(){ finalOverlay.classList.add("visible"); spawnConfetti(); }
+playAgainButton.addEventListener("click",()=>{ finalOverlay.classList.remove("visible"); pictureOverlay.classList.remove("visible"); errorOverlay.classList.remove("visible"); openedTiles=0; updateProgress(); createTiles(); });
+soundToggleBtn.addEventListener("click",()=>{ soundEnabled=!soundEnabled; soundIconEl.textContent=soundEnabled?"🔊":"🔈"; });
+startButton.addEventListener("click",()=>{ startScreen.style.display="none"; gameScreen.style.display="flex"; openedTiles=0; updateProgress(); createTiles(); });
+
+/* ═══ EFFECTS ═══ */
+const BOOM_EMOJIS=["🐥","🌻","🌿","🦆","🌸","✨","🌼","⭐"];
+const PART_COLORS=["#FFD84D","#7BC67E","#64C8F0","#FFB347","#A5D6A7","#FFB6C1","#FFEB99"];
+const CONF_COLORS=["#FFD84D","#7BC67E","#64C8F0","#FFB347","#A5D6A7","#FFB6C1","#fff"];
+
+function spawnTileWow(t){ const f=document.createElement("div"); f.className="tile-flash"; t.appendChild(f); setTimeout(()=>f.remove(),500); const r=document.createElement("div"); r.className="tile-ring"; t.appendChild(r); setTimeout(()=>r.remove(),560); }
+function spawnBoom(t){ const rect=t.getBoundingClientRect(); const cx=rect.left+rect.width/2,cy=rect.top+rect.height/2; for(let i=0;i<4;i++){ const f=document.createElement("span"); f.className="rb-boom"; f.textContent=BOOM_EMOJIS[Math.floor(Math.random()*BOOM_EMOJIS.length)]; f.style.cssText=`left:${cx+(Math.random()-0.5)*60}px;top:${cy+(Math.random()-0.5)*40}px;position:fixed;pointer-events:none;z-index:200;animation-delay:${i*0.12}s`; document.body.appendChild(f); setTimeout(()=>f.parentNode&&f.remove(),1200); } }
+function spawnParticles(b){ const rect=b.getBoundingClientRect(); const cx=rect.left+rect.width/2,cy=rect.top+rect.height/2; for(let i=0;i<12;i++){ const p=document.createElement("div"); p.className="rb-particle"; const angle=(i/12)*Math.PI*2+(Math.random()-0.5)*0.8; const dist=28+Math.random()*55; p.style.cssText=`left:${cx}px;top:${cy}px;background:${PART_COLORS[Math.floor(Math.random()*PART_COLORS.length)]};animation-delay:${Math.random()*0.08}s`; p.style.setProperty("--px",Math.cos(angle)*dist+"px"); p.style.setProperty("--py",Math.sin(angle)*dist+"px"); p.style.setProperty("--dur",(0.4+Math.random()*0.4)+"s"); document.body.appendChild(p); setTimeout(()=>p.parentNode&&p.remove(),800); } }
+function spawnConfetti(){ for(let i=0;i<130;i++) setTimeout(()=>{ const c=document.createElement("div"); c.className="confetti"; const w=6+Math.random()*10; c.style.setProperty("--cw",w+"px"); c.style.setProperty("--ch",(Math.random()>0.4?w:w*1.7)+"px"); c.style.setProperty("--cc",CONF_COLORS[Math.floor(Math.random()*CONF_COLORS.length)]); c.style.setProperty("--cr",Math.random()>0.4?"4px":"50%"); c.style.setProperty("--cd",(1.5+Math.random()*2.2)+"s"); c.style.setProperty("--crot",(Math.random()>0.5?"-":"")+(280+Math.random()*430)+"deg"); c.style.setProperty("--cx",(Math.random()-0.5)*220+"px"); c.style.left=(Math.random()*100)+"vw"; document.body.appendChild(c); setTimeout(()=>c.remove(),4200); },i*22);
+  for(let i=0;i<22;i++) setTimeout(()=>{ const c=document.createElement("div"); c.style.cssText=`position:fixed;pointer-events:none;z-index:151;font-size:${13+Math.random()*12}px;top:-30px;left:${Math.random()*100}vw;animation:confettiFall ${1.8+Math.random()*2}s ease-in forwards`; c.textContent=["🐥","🌻","🌿","🦆","🌸"][Math.floor(Math.random()*5)]; document.body.appendChild(c); setTimeout(()=>c.remove(),4500); },i*110);
+}
+
+/* ═══ FLOATING ITEMS — гусята и лето ═══ */
+const FLOAT_EMOJIS=["🐥","🌻","🌿","🦆","🌸","🌼","🍀","☀️","🌾","🐥","🌻","🦋"];
+function launchItem(){
+  const wrap=document.createElement("div"); wrap.className="float-item";
+  const span=document.createElement("span");
+  const emoji=FLOAT_EMOJIS[Math.floor(Math.random()*FLOAT_EMOJIS.length)];
+  const sz=12+Math.random()*16; const alpha=0.45+Math.random()*0.5;
+  span.textContent=emoji; span.style.cssText=`font-size:${sz}px;opacity:${alpha};display:block;filter:drop-shadow(0 2px 5px rgba(123,198,126,0.4));`;
+  wrap.appendChild(span);
+  const goRight=Math.random()>0.5;
+  const totalPx=window.innerWidth+140;
+  const duration=((totalPx)/(15+Math.random()*25))*1000;
+  const amp=8+Math.random()*34; const freq=0.3+Math.random()*0.7;
+  wrap.style.left=goRight?"-70px":(window.innerWidth+70)+"px";
+  wrap.style.top=(2+Math.random()*90)+"vh";
+  floatContainer.appendChild(wrap);
+  let start=null;
+  function step(ts){
+    if(!start) start=ts;
+    const pr=(ts-start)/duration;
+    if(pr>=1){ wrap.parentNode&&wrap.remove(); return; }
+    const x=goRight?(-70+pr*totalPx):(window.innerWidth+70-pr*totalPx);
+    const y=Math.sin(pr*Math.PI*2*freq)*amp;
+    const rot=Math.sin(pr*Math.PI*4)*13*(goRight?1:-1);
+    wrap.style.transform=`translate(${x}px,${y}px) rotate(${rot}deg)`;
+    requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+for(let i=0;i<9;i++) setTimeout(launchItem,i*550);
+setInterval(launchItem,1800);
+
+/* ═══ DRAFT ═══ */
+function buildDraftCanvas(container){
+  const sec=document.createElement("div"); sec.className="draft-section";
+  const lbl=document.createElement("div"); lbl.className="draft-label"; lbl.textContent="✏ Черновик";
+  const cv=document.createElement("canvas"); cv.className="draft-canvas"; cv.height=180;
+  const tools=document.createElement("div"); tools.className="draft-tools";
+  sec.append(lbl,cv,tools); container.appendChild(sec);
+  requestAnimationFrame(()=>{ cv.width=cv.offsetWidth||500; });
+  let drawing=false,lastX=0,lastY=0,penColor="#7BC67E",penSize=2,erasing=false;
+  const ctx=cv.getContext("2d"); ctx.lineCap="round"; ctx.lineJoin="round";
+  function getPos(e){ const r=cv.getBoundingClientRect(); if(e.touches){return{x:(e.touches[0].clientX-r.left)*(cv.width/r.width),y:(e.touches[0].clientY-r.top)*(cv.height/r.height)};} return{x:(e.clientX-r.left)*(cv.width/r.width),y:(e.clientY-r.top)*(cv.height/r.height)}; }
+  function startDraw(e){ drawing=true; const p=getPos(e); lastX=p.x; lastY=p.y; e.preventDefault(); }
+  function draw(e){ if(!drawing) return; e.preventDefault(); const p=getPos(e); ctx.beginPath(); ctx.moveTo(lastX,lastY); ctx.lineTo(p.x,p.y); ctx.globalCompositeOperation=erasing?"destination-out":"source-over"; ctx.strokeStyle=erasing?"rgba(0,0,0,1)":penColor; ctx.lineWidth=erasing?16:penSize; ctx.stroke(); ctx.globalCompositeOperation="source-over"; lastX=p.x; lastY=p.y; }
+  function endDraw(){ drawing=false; }
+  cv.addEventListener("mousedown",startDraw); cv.addEventListener("mousemove",draw); cv.addEventListener("mouseup",endDraw); cv.addEventListener("mouseleave",endDraw);
+  cv.addEventListener("touchstart",startDraw); cv.addEventListener("touchmove",draw); cv.addEventListener("touchend",endDraw);
+  const penBtn=document.createElement("button"); penBtn.className="draft-btn active"; penBtn.textContent="Карандаш";
+  penBtn.addEventListener("click",()=>{ erasing=false; penBtn.classList.add("active"); eraserBtn.classList.remove("active"); });
+  const eraserBtn=document.createElement("button"); eraserBtn.className="draft-btn"; eraserBtn.textContent="Стёрка";
+  eraserBtn.addEventListener("click",()=>{ erasing=true; eraserBtn.classList.add("active"); penBtn.classList.remove("active"); });
+  const clearBtn=document.createElement("button"); clearBtn.className="draft-btn"; clearBtn.textContent="Очистить";
+  clearBtn.addEventListener("click",()=>{ ctx.clearRect(0,0,cv.width,cv.height); });
+  tools.append(penBtn,eraserBtn,clearBtn);
+  ["#7BC67E","#FFD84D","#64C8F0","#FFB347","#F06292","#CE93D8","#222"].forEach((col,ci)=>{
+    const btn=document.createElement("div"); btn.className="draft-color"+(ci===0?" active":"");
+    btn.style.background=col;
+    btn.addEventListener("click",()=>{ penColor=col; erasing=false; penBtn.classList.add("active"); eraserBtn.classList.remove("active"); document.querySelectorAll(".draft-color").forEach(b=>b.classList.remove("active")); btn.classList.add("active"); });
+    tools.appendChild(btn);
+  });
+  const sel=document.createElement("select"); sel.className="draft-btn";
+  [["Тонко",2],["Средне",4],["Толсто",8]].forEach(([l,v])=>{ const o=document.createElement("option"); o.value=v; o.textContent=l; sel.appendChild(o); });
+  sel.addEventListener("change",()=>{ penSize=+sel.value; });
+  tools.appendChild(sel);
+}
+</script>
+</body>
+</html>
